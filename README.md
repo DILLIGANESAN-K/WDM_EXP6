@@ -1,5 +1,6 @@
 ### EX6 Information Retrieval Using Vector Space Model in Python
-### DATE: 
+### Name: DILLIGANESAN K
+### Register no.: 212224100014
 ### AIM: To implement Information Retrieval Using Vector Space Model in Python.
 ### Description: 
 <div align = "justify">
@@ -16,62 +17,38 @@ sklearn to demonstrate Information Retrieval using the Vector Space Model.
 
 ### Program:
 
-    import requests
-    from bs4 import BeautifulSoup
-    from sklearn.feature_extraction.text import TfidfVectorizer
-    from sklearn.metrics.pairwise import cosine_similarity
-    from nltk.tokenize import word_tokenize
-    from nltk.corpus import stopwords
-    import string
-    import nltk
+```
 
-    nltk.download('punkt')
-    nltk.download('stopwords')
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
 
-###### Sample documents stored in a dictionary
-    documents = {
-        "doc1": "This is the first document.",
-        "doc2": "This document is the second document.",
-        "doc3": "And this is the third one.",
-        "doc4": "Is this the first document?",
-    }
+documents = [
+    "This is the first document",
+    "This document is the second document",
+    "This is the third one",
+    "This is the first document"
+]
 
-###### Preprocessing function to tokenize and remove stopwords/punctuation
-    def preprocess_text(text):
-        tokens = word_tokenize(text.lower())
-        tokens = [token for token in tokens if token not in stopwords.words("english") and token not in               string.punctuation]
-        return " ".join(tokens)
+vectorizer = TfidfVectorizer()
+tfidf_matrix = vectorizer.fit_transform(documents)
 
-###### Preprocess documents and store them in a dictionary
-    preprocessed_docs = {doc_id: preprocess_text(doc) for doc_id, doc in documents.items()}
+query = input("Enter your query: ")
 
-###### Construct TF-IDF matrix
-    tfidf_vectorizer = TfidfVectorizer()
-    tfidf_matrix = tfidf_vectorizer.fit_transform(preprocessed_docs.values())
+query_vector = vectorizer.transform([query])
 
-###### Calculate cosine similarity between query and documents
-    def search(query, tfidf_matrix, tfidf_vectorizer):
-        //TYPE YOUR CODE HERE
+scores = cosine_similarity(query_vector, tfidf_matrix)
 
-###### Get input from user
-    query = input("Enter your query: ")
+for i in range(len(documents)):
+    print("Document:", documents[i])
+    print("Similarity Score:", scores[0][i])
 
-###### Perform search
-    search_results = search(query, tfidf_matrix, tfidf_vectorizer)
+print("Highest Score:", max(scores[0]))
 
-###### Display search results
-    print("Query:", query)
-    for i, result in enumerate(search_results, start=1):
-        print(f"\nRank: {i}")
-        print("Document ID:", result[0])
-        print("Document:", result[1])
-        print("Similarity Score:", result[2])
-        print("----------------------")
-
-###### Get the highest rank cosine score
-    highest_rank_score = max(result[2] for result in search_results)
-    print("The highest rank cosine score is:", highest_rank_score)
+```
 
 ### Output:
 
+<img width="547" height="238" alt="image" src="https://github.com/user-attachments/assets/def82566-ec1c-44f1-a32a-7433bcfb7a9a" />
+
 ### Result:
+Hence , implementation of Information Retrieval Using Vector Space Model in Python has been done successfully.
